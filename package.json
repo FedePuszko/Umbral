@@ -1,0 +1,50 @@
+{
+  "name": "umbral",
+  "version": "0.1.0",
+  "description": "Bloqueador de distracciones con desafíos para Windows",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js",
+    "dist": "electron-builder --win --x64 && makensis installer.nsi"
+  },
+  "author": "Fede Puszko",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "productName": "Umbral",
+  "private": true,
+  "build": {
+    "appId": "com.fedepuszko.umbral",
+    "productName": "Umbral",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/koffi/{src,vendor,doc}/**",
+      "!**/@koromix/koffi-linux*/**"
+    ],
+    "extraResources": [
+      {
+        "from": "extension",
+        "to": "extension"
+      }
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png"
+    },
+    "npmRebuild": false,
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en-US"
+    ]
+  }
+}

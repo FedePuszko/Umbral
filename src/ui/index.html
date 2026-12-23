@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'">
+<title>Umbral</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <img src="owl.svg" alt="Tilo, el búho">
+  <div class="grow"><h1>Umbral</h1><div class="mute">Tilo cuida la puerta de tus distracciones.</div></div>
+  <span id="status" class="pill"></span>
+</header>
+<main>
+  <section>
+    <h2>Bloqueo</h2>
+    <div class="row"><button id="manual" class="primary"></button></div>
+    <p class="mute small">O arrancá una sesión de foco, en minutos:</p>
+    <div class="row">
+      <input id="minutes" type="number" min="1" max="180" value="25" aria-label="Minutos de foco" class="narrow">
+      <button id="focus">Empezar foco</button><button id="stop" hidden>Cortar</button>
+    </div>
+    <div class="msg" id="msg-focus"></div>
+  </section>
+  <section>
+    <h2>Hoy</h2>
+    <div class="stats">
+      <div><b id="attempts">0</b><span class="mute">intentos</span></div>
+      <div><b id="desisted">0</b><span class="mute">desististe</span></div>
+      <div><b id="passes">3</b><span class="mute">pases del mes</span></div>
+    </div>
+    <div class="chart" id="chart" role="img" aria-label="Intentos y desistimientos de los últimos 7 días"></div>
+    <div class="mute small">Gris: intentos. Verde: veces que desististe.</div>
+  </section>
+  <section>
+    <h2>Programas bloqueados</h2>
+    <div class="row"><input id="app" class="grow" placeholder="steam.exe" aria-label="Nombre del programa">
+      <button id="add-app">Agregar</button><button id="pick">Buscar…</button></div>
+    <div class="msg" id="msg-app"></div>
+    <div class="mute small" id="recent-label">Usados recientemente (clic para bloquear):</div>
+    <div class="chips" id="recent"></div>
+    <ul id="apps"></ul>
+  </section>
+  <section>
+    <h2>Sitios bloqueados</h2>
+    <div class="row"><input id="site" class="grow" placeholder="youtube.com" aria-label="Sitio">
+      <button id="add-site">Agregar</button></div>
+    <div class="msg" id="msg-site"></div>
+    <div class="mute small">Para bloquear sitios hace falta la extensión del navegador (abajo).</div>
+    <ul id="sites"></ul>
+  </section>
+  <section>
+    <h2>Turnos automáticos</h2>
+    <div class="row days" id="days"></div>
+    <div class="row gap-top">
+      <input id="from" type="time" value="09:00" aria-label="Desde"> a <input id="to" type="time" value="13:00" aria-label="Hasta">
+      <button id="add-schedule">Agregar</button>
+    </div>
+    <div class="msg" id="msg-schedule"></div>
+    <ul id="schedules"></ul>
+  </section>
+  <section>
+    <h2>Motivos recientes</h2>
+    <div class="mute small">Lo que escribiste antes de entrar.</div>
+    <ul id="reasons"></ul>
+  </section>
+  <section class="wide">
+    <h2>Ajustes</h2>
+    <label class="row"><input type="checkbox" id="autostart"> Abrir Umbral al iniciar Windows</label>
+    <p class="mute small">Extensión: en <b>chrome://extensions</b> (o <b>edge://extensions</b>) activá el Modo de desarrollador, elegí "Cargar descomprimida" y seleccioná esta carpeta:</p>
+    <code id="ext"></code>
+  </section>
+</main>
+<script src="index.js"></script>
+</body></html>
