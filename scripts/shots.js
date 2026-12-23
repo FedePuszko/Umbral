@@ -11,7 +11,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
 app.on('window-all-closed', () => {});
 app.on('web-contents-created', (_e, wc) => {
-  wc.on('console-message', (e) => { if (e.level === 'error' || e.level === 'warning') errors.push(e.message); });
+  wc.on('console-message', (e) => { if ((e.level === 'error' || e.level === 'warning') && !e.message.includes('Electron Security Warning')) errors.push(e.message); });
 });
 
 app.whenReady().then(async () => {
@@ -39,7 +39,7 @@ app.whenReady().then(async () => {
   controller.setManual(true);
   for (const e of ['code.exe', 'chrome.exe', 'spotify.exe']) { front = { exe: e, hwnd: 1 }; controller.tick(); }
 
-  const shot = async (w, name) => { await sleep(700); fs.writeFileSync(path.join(out, name), (await w.webContents.capturePage()).toPNG()); };
+  const shot = async (w, name) => { await sleep(700); console.log('captura', name); fs.writeFileSync(path.join(out, name), (await w.webContents.capturePage()).toPNG()); console.log('lista', name); };
   const windows = () => BrowserWindow.getAllWindows();
   const check = (ok, label) => { console.log((ok ? 'OK   ' : 'FALLA ') + label); if (!ok) process.exitCode = 1; };
 
@@ -47,6 +47,26 @@ app.whenReady().then(async () => {
   await sleep(1200);
   const dash = windows()[0];
   await shot(dash, 'panel.png');
+
+  const { clipboard } = require('electron');
+  await dash.webContents.executeJavaScript("[...document.querySelectorAll('#common button')].find((b) => b.textContent === 'reddit.com').click()");
+  await sleep(500);
+  check(state.sites.includes('reddit.com'), 'un sitio común se agrega con un clic');
+  await clipboard.writeText('https://www.twitch.tv/algo');
+  await dash.webContents.executeJavaScript("document.getElementById('paste-site').click()");
+  await sleep(500);
+  check(state.sites.includes('twitch.tv'), 'pegar agrega el sitio copiado');
+  await shot(dash, 'panel.png');
+
+  dash.focus(); dash.webContents.focus();
+  for (const id of ['app', 'site']) {
+    await dash.webContents.executeJavaScript(`document.getElementById('${id}').value = ''; document.getElementById('${id}').focus()`);
+    for (const k of 'abc') for (const type of ['keyDown', 'char', 'keyUp']) dash.webContents.sendInputEvent({ type, keyCode: k });
+    await sleep(500);
+    const v = await dash.webContents.executeJavaScript(`document.getElementById('${id}').value`);
+    check(v === 'abc', `se puede escribir en el campo ${id} (quedó "${v}")`);
+    await dash.webContents.executeJavaScript(`document.getElementById('${id}').value = ''`);
+  }
 
   front = { exe: 'steam.exe', hwnd: 2 }; controller.tick();
   await sleep(1200);
@@ -57,7 +77,9 @@ app.whenReady().then(async () => {
   await ch.webContents.executeJavaScript("document.getElementById('start').click()");
   await sleep(3500);
   const answers = controller.pending.challenge.items.map((i) => i.a);
-  await ch.webContents.executeJavaScript(`document.querySelectorAll('.q input').forEach((e,i)=>e.value=${JSON.stringify(answers)}[i])`);
+  // Responde solo con el teclado en pantalla.
+  await ch.webContents.executeJavaScript(`{ const press = (t) => [...document.querySelectorAll('.keypad button')].find((b) => b.textContent === t).click();
+    ${JSON.stringify(answers)}.forEach((a, i) => { document.querySelectorAll('.q input')[i].focus(); String(a).split('').forEach(press); }); }`);
   await shot(ch, 'desafio.png');
   await ch.webContents.executeJavaScript("[...document.querySelectorAll('#grant button')][0].click()");
   await sleep(800);

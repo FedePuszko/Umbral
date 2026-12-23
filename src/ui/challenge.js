@@ -63,7 +63,11 @@ async function start() {
     $('subtitle').textContent = `¿Para qué vas a entrar? Al menos ${c.minLength} caracteres.`;
     const area = el('textarea', null, { maxLength: 300 });
     area.setAttribute('aria-label', 'Motivo');
-    $('body').replaceChildren(area);
+    const phrases = ['Necesito revisar algo puntual de trabajo. ', 'Voy a responder un mensaje y salgo. ',
+      'Es un descanso corto que me gané. '];
+    const chips = el('div', null, { className: 'chips center' });
+    chips.append(...phrases.map((p) => el('button', p.trim(), { onclick: () => { area.value = (area.value + p).slice(0, 300); } })));
+    $('body').replaceChildren(area, chips);
     area.focus();
     read = () => area.value;
   } else {
@@ -74,6 +78,18 @@ async function start() {
       row.append(el('span', q), inputs[i]);
       return row;
     }));
+    // Teclado en pantalla, para poder responder solo con el mouse.
+    let current = inputs[0];
+    inputs.forEach((i) => i.addEventListener('focus', () => { current = i; }));
+    const pad = el('div', null, { className: 'keypad' });
+    pad.append(...['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '➜'].map((k) => el('button', k, {
+      onclick: () => {
+        if (k === '➜') current = inputs[(inputs.indexOf(current) + 1) % inputs.length];
+        else current.value = k === '⌫' ? current.value.slice(0, -1) : current.value + k;
+        current.focus();
+      },
+    })));
+    $('body').append(pad);
     inputs[0].focus();
     read = () => inputs.map((i) => i.value);
   }

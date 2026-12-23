@@ -40,3 +40,4 @@ li button { padding:2px 10px; }
 .ball { width:130px; height:130px; margin:26px auto; border-radius:50%; background:radial-gradient(circle,#f0a63a,#7a521c); transform:scale(.55); transition:transform 4s ease-in-out; }
 [hidden] { display:none !important; }
 .narrow { width:90px; } .gap-top { margin-top:8px; } .center { justify-content:center; }
+.keypad { display:grid; grid-template-columns:repeat(3,56px); gap:6px; justify-content:center; margin:10px 0; }

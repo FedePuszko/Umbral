@@ -11,7 +11,7 @@ Bloqueador de distracciones para Windows. Cuando abrís un programa o sitio bloq
 - Datos solo en tu PC (`%APPDATA%\Umbral\umbral.json`).
 
 ## Instalación
-1. Ejecutá `Umbral-Setup-0.1.0.exe`. No está firmado: si Windows muestra SmartScreen, "Más información" y "Ejecutar de todas formas".
+1. Ejecutá `Umbral-Setup-0.2.1.exe`. No está firmado: si Windows muestra SmartScreen, "Más información" y "Ejecutar de todas formas".
 2. Umbral se abre y queda en la bandeja del sistema.
 3. Para bloquear sitios: en `chrome://extensions` o `edge://extensions`, activá el Modo de desarrollador, "Cargar descomprimida" y elegí la carpeta que muestra Umbral en Ajustes.
 

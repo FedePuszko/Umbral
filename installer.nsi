@@ -2,7 +2,7 @@
 Unicode true
 !include "MUI2.nsh"
 Name "Umbral"
-OutFile "dist\Umbral-Setup-0.1.0.exe"
+OutFile "dist\Umbral-Setup-0.2.1.exe"
 InstallDir "$LOCALAPPDATA\Programs\Umbral"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -24,7 +24,7 @@ Section
   CreateShortcut "$SMPROGRAMS\Umbral.lnk" "$INSTDIR\Umbral.exe"
   CreateShortcut "$DESKTOP\Umbral.lnk" "$INSTDIR\Umbral.exe"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "Umbral"
-  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.1.0"
+  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.2.1"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\Umbral.exe"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
 SectionEnd

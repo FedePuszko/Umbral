@@ -1,6 +1,6 @@
 {
   "name": "umbral",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Bloqueador de distracciones con desafíos para Windows",
   "main": "src/main.js",
   "scripts": {
@@ -25,8 +25,8 @@
     "files": [
       "src/**/*",
       "package.json",
-      "!**/koffi/{src,vendor,doc}/**",
-      "!**/@koromix/koffi-linux*/**"
+      "!**/@koromix/koffi-linux*/**",
+      "!**/koffi/{vendor,doc,lib}/**"
     ],
     "extraResources": [
       {

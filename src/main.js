@@ -1,6 +1,6 @@
 'use strict';
 const path = require('path');
-const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, Notification, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, Notification, nativeImage, clipboard } = require('electron');
 const core = require('./core');
 const store = require('./store');
 const server = require('./server');
@@ -87,6 +87,7 @@ function init({ win, stateFile, port }) {
       });
       return r.canceled ? { ok: true } : controller.addApp(r.filePaths[0]);
     }
+    if (name === 'pasteSite') return controller.addSite((await clipboard.readText()).slice(0, 2000));
     if (name === 'setAutostart') {
       app.setLoginItemSettings({ openAtLogin: Boolean(args[0]), args: ['--hidden'] });
       return controller.setAutostart(args[0]);
@@ -113,7 +114,13 @@ function run() {
   app.on('before-quit', () => { quitting = true; });
 
   app.whenReady().then(() => {
-    const win = require('./win32').create();
+    let win;
+    try {
+      win = require('./win32').create();
+    } catch (e) {
+      dialog.showErrorBox('Umbral', 'No se pudo acceder a las ventanas de Windows, así que los programas no se van a bloquear.\n\n' + e.message);
+      win = { foreground: () => null, minimize() {}, restore() {} };
+    }
     const { state } = init({ win, stateFile: path.join(app.getPath('userData'), 'umbral.json') });
 
     tray = new Tray(icon().resize({ width: 16, height: 16 }));
